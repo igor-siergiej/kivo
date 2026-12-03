@@ -1,5 +1,5 @@
 import type { Context } from 'hono';
-import { JsonWebTokenError, TokenExpiredError } from 'jsonwebtoken';
+import { errors } from 'jose';
 
 import { dependencyContainer } from '../../dependencies.js';
 import { verifyToken } from '../../lib/auth/index.js';
@@ -25,7 +25,7 @@ export const verify = async (c: Context) => {
     const token = authHeader.split(' ')[1];
 
     try {
-        const payload = verifyToken(token, config.get('jwtSecret'));
+        const payload = await verifyToken(token, config.get('jwtSecret'));
 
         if (payload.tokenType !== 'access') {
             logger.warn('Token verification failed: not an access token', {
@@ -44,13 +44,13 @@ export const verify = async (c: Context) => {
             payload: { id: payload.id, username: payload.username },
         });
     } catch (error) {
-        if (error instanceof TokenExpiredError) {
+        if (error instanceof errors.JWTExpired) {
             logger.warn('Token verification failed: token expired');
 
             return c.json({ success: false, message: 'Token expired' }, 401);
         }
 
-        if (error instanceof JsonWebTokenError) {
+        if (error instanceof errors.JOSEError) {
             logger.warn('Token verification failed: invalid token', {
                 error: error.message,
             });

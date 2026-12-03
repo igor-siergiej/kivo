@@ -73,7 +73,7 @@ export const login = async (c: Context) => {
         await usersCollection.updateOne({ _id: user._id }, { $set: { passwordHash: await hashPassword(password) } });
     }
 
-    const { accessToken, refreshToken } = issueTokens({
+    const { accessToken, refreshToken } = await issueTokens({
         username: user.username,
         id: user._id?.toString() ?? username,
     });

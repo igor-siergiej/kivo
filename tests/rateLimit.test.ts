@@ -27,22 +27,22 @@ const exhaust = (ip: string, userId: string | undefined, count: number) => {
 };
 
 describe('getVerifiedUserId', () => {
-    it('returns the user id of a validly signed kivo token', () => {
-        expect(getVerifiedUserId(requestFrom('1.1.1.1', accessToken('user-1')), SECRET)).toBe('user-1');
+    it('returns the user id of a validly signed kivo token', async () => {
+        expect(await getVerifiedUserId(requestFrom('1.1.1.1', accessToken('user-1')), SECRET)).toBe('user-1');
     });
 
-    it('rejects forged, wrong-audience, expired and malformed credentials', () => {
+    it('rejects forged, wrong-audience, expired and malformed credentials', async () => {
         const refreshType = accessToken('user-1', { tokenType: 'refresh' });
         const forged = sign({ id: 'user-1', aud: 'kivo' }, 'attacker-secret');
         const wrongAudience = accessToken('user-1', { aud: 'something-else' });
         const expired = sign({ id: 'user-1', aud: 'kivo' }, SECRET, { expiresIn: -10 });
 
-        expect(getVerifiedUserId(requestFrom('1.1.1.1', refreshType), SECRET)).toBeUndefined();
-        expect(getVerifiedUserId(requestFrom('1.1.1.1', forged), SECRET)).toBeUndefined();
-        expect(getVerifiedUserId(requestFrom('1.1.1.1', wrongAudience), SECRET)).toBeUndefined();
-        expect(getVerifiedUserId(requestFrom('1.1.1.1', expired), SECRET)).toBeUndefined();
-        expect(getVerifiedUserId(requestFrom('1.1.1.1', 'not-a-jwt'), SECRET)).toBeUndefined();
-        expect(getVerifiedUserId(requestFrom('1.1.1.1'), SECRET)).toBeUndefined();
+        expect(await getVerifiedUserId(requestFrom('1.1.1.1', refreshType), SECRET)).toBeUndefined();
+        expect(await getVerifiedUserId(requestFrom('1.1.1.1', forged), SECRET)).toBeUndefined();
+        expect(await getVerifiedUserId(requestFrom('1.1.1.1', wrongAudience), SECRET)).toBeUndefined();
+        expect(await getVerifiedUserId(requestFrom('1.1.1.1', expired), SECRET)).toBeUndefined();
+        expect(await getVerifiedUserId(requestFrom('1.1.1.1', 'not-a-jwt'), SECRET)).toBeUndefined();
+        expect(await getVerifiedUserId(requestFrom('1.1.1.1'), SECRET)).toBeUndefined();
     });
 });
 

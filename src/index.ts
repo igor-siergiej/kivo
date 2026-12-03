@@ -113,7 +113,7 @@ export const onStartup = async () => {
                 return next();
             }
 
-            const userId = getVerifiedUserId(c.req.raw, jwtSecret);
+            const userId = await getVerifiedUserId(c.req.raw, jwtSecret);
             const rateLimitResult = checkGlobalRateLimit(c.req.raw, userId);
 
             if (!rateLimitResult.allowed) {

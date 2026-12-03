@@ -1,13 +1,11 @@
 import { ConfigService as BaseConfigService, parsers } from '@imapps/api-utils';
-import type { SignOptions } from 'jsonwebtoken';
 
 import { durationToSeconds } from '../utils/duration';
 
 const duration = (value: string) => {
     durationToSeconds(value);
 
-    // SAFETY: durationToSeconds only accepts digits with an optional s/m/h/d/w unit, a subset of jsonwebtoken's ms format.
-    return value as NonNullable<SignOptions['expiresIn']>;
+    return value;
 };
 
 const jwtSecret = (value: string) => {
@@ -51,4 +49,3 @@ const schema = {
 export type AppConfig = BaseConfigService<typeof schema>;
 
 export const config: AppConfig = new BaseConfigService(schema);
-export const ConfigService = BaseConfigService;

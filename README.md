@@ -35,7 +35,7 @@ Diagram: [`docs/diagrams/architecture.excalidraw`](docs/diagrams/architecture.ex
 - **MongoDB** (native driver) via `@imapps/api-utils` — the shared package that
   provides config validation, the DI container, structured logging, and the
   Mongo connection helper. This repo is mostly just the auth logic.
-- `jsonwebtoken` for signing (HS256 with `JWT_SECRET`, or ES256 when
+- `jose` for signing and verification (HS256 with `JWT_SECRET`, or ES256 when
   `JWT_PRIVATE_KEY` is set; `aud`/`iss` = `kivo`), `Bun.password` (argon2id) for
   hashing.
 - **Sessions** live in their own MongoDB collection. The refresh token is stored
