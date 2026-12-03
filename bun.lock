@@ -5,7 +5,7 @@
     "": {
       "name": "kivo",
       "dependencies": {
-        "@imapps/api-utils": "9.2.0",
+        "@imapps/api-utils": "9.2.1",
         "hono": "^4.13.13",
         "jose": "^6.2.19",
         "mongodb": "^7.8.0",
@@ -13,7 +13,7 @@
         "zod": "^4.6.7",
       },
       "devDependencies": {
-        "@imapps/oxc-config": "9.2.0",
+        "@imapps/oxc-config": "9.2.1",
         "@oxlint/plugins": "1.96.0",
         "@semantic-release/changelog": "^7.0.0",
         "@semantic-release/git": "^11.0.1",
@@ -48,9 +48,9 @@
 
     "@colors/colors": ["@colors/colors@1.5.0", "", {}, "sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ=="],
 
-    "@imapps/api-utils": ["@imapps/api-utils@9.2.0", "", { "dependencies": { "hono": "^4.6.14", "minio": "^8.0.0" }, "peerDependencies": { "mongodb": "^7.0.0" } }, "sha512-5H9dFTqHWLxN9hIUOjFcaXJ9semwnDIpgBjVz87gSMhfCprt4C9c8Ca7lT7ykS2f84JHitQGTTdKOztNXUy4TA=="],
+    "@imapps/api-utils": ["@imapps/api-utils@9.2.1", "", { "dependencies": { "hono": "^4.6.14", "minio": "^8.0.0" }, "peerDependencies": { "mongodb": "^7.0.0" } }, "sha512-NZcq5tDIm6Pgl7XZlTboRh2Ks96q8e2bJa0pbIpGhxUi61jqU67aOZTru7yXtANd2pLiYtO9L6nlg/Zlu/mvPQ=="],
 
-    "@imapps/oxc-config": ["@imapps/oxc-config@9.2.0", "", { "peerDependencies": { "@oxlint/plugins": ">=1.90.0 <2", "oxfmt": ">=0.75.0 <1", "oxlint": ">=1.90.0 <2" } }, "sha512-weuUsNzF9xTe2YFhWMPxsxDd0r7ij/TMuL+2poTibp19fNlQfmBpM9IDLtjGoGoE/bkpJbZwmw8HCjmMuXhWAg=="],
+    "@imapps/oxc-config": ["@imapps/oxc-config@9.2.1", "", { "peerDependencies": { "@oxlint/plugins": ">=1.90.0 <2", "oxfmt": ">=0.75.0 <1", "oxlint": ">=1.90.0 <2" } }, "sha512-0orA2ronUPF8X8XlcF3uMRnyQLs83N9DUykXzcT6kFJPv58NGSUizn6GDUeTRkPe0w8QFPxvz/Ra3ZNOKFWD+w=="],
 
     "@mongodb-js/saslprep": ["@mongodb-js/saslprep@1.6.3", "", { "dependencies": { "sparse-bitfield": "^3.0.3" } }, "sha512-aHGFvT95c82CoQ7hb6qXpz8Hcc5PJb3ZtQ+P01QDBbyQday0mjcrJPeNJOHCgWe0pGX0zKmKP+1mWi/I/BCX9Q=="],
 
