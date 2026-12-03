@@ -5,7 +5,7 @@ JWT auth service for the tandra / jewellery-catalogue apps. Bun + Hono + MongoDB
 ## Commands (Bun, not yarn/npm)
 - `bun start` - dev server with hot reload (port 3008, needs MongoDB and `.env` from `.env.example`)
 - `bun test` - unit tests (`tests/*.test.ts`, in-memory fakes in `tests/helpers`)
-- `bun run lint` / `bun run lint:fix` - Oxlint (with the vendored anti-slop rules) + Oxfmt, configured via `@imapps/oxc-config` (`oxlint.config.ts`, `oxfmt.config.ts`); code and JSON only, Markdown/YAML are not formatted
+- `bun run lint` / `bun run lint:fix` - `vp check` (Oxlint with the vendored anti-slop rules + Oxfmt), configured in `vite.config.ts` from `@imapps/oxc-config`; code and JSON only, Markdown/YAML are not formatted. Pre-commit hook (`.vite-hooks/`) runs `vp staged`
 - Run `bun run lint:fix` before finishing; fix anti-slop violations (parse input with zod at the boundary, keep types precise, add `// SAFETY:` to unavoidable assertions), never suppress them. `lint:fix` may need a second run when formatting moves a statement
 - `bun run typecheck` - `tsc --noEmit` over `src` and `tests`
 - `bun run build` - single self-contained bundle in `build/` (nothing external)
