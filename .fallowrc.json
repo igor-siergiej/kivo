@@ -1,5 +1,5 @@
 {
-  "entry": ["oxfmt.config.ts", "tests/e2e/*.ts"],
+  "entry": ["vite.config.ts", "release.config.mjs", "tests/e2e/*.ts"],
   "ignorePatterns": ["tests/helpers/**", "**/coverage/**"],
   "ignoreUnresolvedImports": ["bun:test"]
 }
