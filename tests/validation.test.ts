@@ -50,7 +50,7 @@ describe('readJsonBody', () => {
 });
 
 describe('verifyToken', () => {
-    it('decodes the claims the app reads and drops unknown tokenType values', () => {
+    it('decodes the claims the app reads and drops unknown tokenType values', async () => {
         const access = sign(
             { sub: 'alice', id: 'u1', username: 'alice', aud: 'kivo', tokenType: 'access' },
             TEST_SECRET
@@ -58,14 +58,14 @@ describe('verifyToken', () => {
 
         const odd = sign({ sub: 'alice', aud: 'kivo', tokenType: 'bogus' }, TEST_SECRET);
 
-        expect(verifyToken(access, TEST_SECRET)).toMatchObject({ sub: 'alice', id: 'u1', tokenType: 'access' });
-        expect(verifyToken(odd, TEST_SECRET).tokenType).toBeUndefined();
+        expect(await verifyToken(access, TEST_SECRET)).toMatchObject({ sub: 'alice', id: 'u1', tokenType: 'access' });
+        expect((await verifyToken(odd, TEST_SECRET)).tokenType).toBeUndefined();
     });
 
-    it('rejects a token whose payload is a bare string', () => {
+    it('rejects a token whose payload is a bare string', async () => {
         const stringPayload = sign('just a string', TEST_SECRET);
 
-        expect(() => verifyToken(stringPayload, TEST_SECRET)).toThrow();
+        expect(verifyToken(stringPayload, TEST_SECRET)).rejects.toThrow();
     });
 });
 

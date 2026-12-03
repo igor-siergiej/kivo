@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 
 import type { Context } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
-import { decode, JsonWebTokenError, type JwtPayload, type SignOptions, sign, verify } from 'jsonwebtoken';
+import { decodeProtectedHeader, errors, type JWTPayload, jwtVerify, SignJWT } from 'jose';
 import { ObjectId } from 'mongodb';
 import { z } from 'zod';
 
@@ -23,76 +23,81 @@ const verifiedPayloadSchema = z.looseObject({
 
 export type VerifiedPayload = z.output<typeof verifiedPayloadSchema>;
 
-export type TokenType = NonNullable<VerifiedPayload['tokenType']>;
+type TokenType = NonNullable<VerifiedPayload['tokenType']>;
 
 const ALGORITHM = 'HS256';
 const ISSUER = 'kivo';
 
 export const hashToken = (token: string) => crypto.createHash('sha256').update(token).digest('hex');
 
-export const issueTokens = (user: { username: string; id: string }) => {
+const encodeSecret = (secret: string) => new TextEncoder().encode(secret);
+
+export const issueTokens = async (user: { username: string; id: string }) => {
     const config = dependencyContainer.resolve(DependencyToken.Config);
-    const payload = { sub: user.username, username: user.username, id: user.id, aud: 'kivo' };
     const asymmetric = getSigningKeys();
-    const signingKey = asymmetric?.privateKey ?? config.get('jwtSecret');
+    const signingKey = asymmetric?.privateKey ?? encodeSecret(config.get('jwtSecret'));
 
-    const options: SignOptions = {
-        algorithm: asymmetric ? 'ES256' : ALGORITHM,
-        issuer: ISSUER,
-    };
+    const header = asymmetric ? { alg: 'ES256', typ: 'JWT', kid: asymmetric.kid } : { alg: ALGORITHM, typ: 'JWT' };
 
-    if (asymmetric) options.keyid = asymmetric.kid;
+    const build = (tokenType: TokenType, expirySeconds: number) =>
+        new SignJWT({ username: user.username, id: user.id, tokenType })
+            .setProtectedHeader(header)
+            .setSubject(user.username)
+            .setAudience('kivo')
+            .setIssuer(ISSUER)
+            .setIssuedAt()
+            .setExpirationTime(Math.floor(Date.now() / 1000) + expirySeconds);
 
     return {
-        accessToken: sign({ ...payload, tokenType: 'access' }, signingKey, {
-            ...options,
-            expiresIn: config.get('accessTokenExpiry'),
-        }),
+        accessToken: await build('access', durationToSeconds(config.get('accessTokenExpiry'))).sign(signingKey),
         // jti keeps rotated refresh tokens unique even when issued within the same second
-        refreshToken: sign({ ...payload, tokenType: 'refresh' }, signingKey, {
-            ...options,
-            expiresIn: config.get('refreshTokenExpiry'),
-            jwtid: crypto.randomUUID(),
-        }),
+        refreshToken: await build('refresh', durationToSeconds(config.get('refreshTokenExpiry')))
+            .setJti(crypto.randomUUID())
+            .sign(signingKey),
     };
 };
 
 /**
- * Verifies signature, expiry and audience. Throws jsonwebtoken errors on failure.
+ * Verifies signature, expiry and audience. Throws jose errors on failure (JWTExpired when expired).
  * ES256 tokens verify against the public key, HS256 (legacy / key not configured) against the shared secret;
  * the algorithm list is fixed per key type so a token cannot pick its own verification method.
  */
-export const verifyToken = (token: string, secret: string): VerifiedPayload => {
-    const decoded = decode(token, { complete: true });
-    const alg = decoded?.header.alg;
+export const verifyToken = async (token: string, secret: string): Promise<VerifiedPayload> => {
+    let header: ReturnType<typeof decodeProtectedHeader>;
 
-    // Reject anything that is not a plain JWT up front. The library only sets typ when it is, so an absent
-    // typ is the legacy default and is accepted; a present but non-JWT typ is not.
-    if (decoded?.header.typ !== undefined && decoded.header.typ !== 'JWT') {
-        throw new JsonWebTokenError('unsupported token type');
+    try {
+        header = decodeProtectedHeader(token);
+    } catch {
+        throw new errors.JWTInvalid('jwt malformed');
     }
 
-    let payload: string | JwtPayload;
+    // Reject anything that is not a plain JWT up front. An absent typ is the legacy default and is accepted;
+    // a present but non-JWT typ is not.
+    if (header.typ !== undefined && header.typ !== 'JWT') {
+        throw new errors.JWTInvalid('unsupported token type');
+    }
 
-    if (alg === 'ES256') {
+    let payload: JWTPayload;
+
+    if (header.alg === 'ES256') {
         const keys = getSigningKeys();
 
-        if (!keys) throw new JsonWebTokenError('asymmetric tokens are not accepted');
-        payload = verify(token, keys.publicKey, { algorithms: ['ES256'], audience: 'kivo' });
+        if (!keys) throw new errors.JWTInvalid('asymmetric tokens are not accepted');
+        ({ payload } = await jwtVerify(token, keys.publicKey, { algorithms: ['ES256'], audience: 'kivo' }));
     } else {
-        payload = verify(token, secret, { algorithms: [ALGORITHM], audience: 'kivo' });
+        ({ payload } = await jwtVerify(token, encodeSecret(secret), { algorithms: [ALGORITHM], audience: 'kivo' }));
     }
 
     const claims = verifiedPayloadSchema.safeParse(payload);
 
     if (!claims.success) {
-        throw new Error('Unexpected string token payload');
+        throw new Error('Unexpected token payload');
     }
 
     return claims.data;
 };
 
-export const MAX_SESSIONS_PER_USER = 10;
+const MAX_SESSIONS_PER_USER = 10;
 
 // Tolerates a client firing two refreshes at once (two tabs) without treating it as token theft
 export const ROTATION_GRACE_MS = 10_000;

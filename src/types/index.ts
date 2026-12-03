@@ -11,11 +11,6 @@ export class APIError extends Error {
 
 export enum HttpErrorCode {
     BadRequest = 400,
-    Unauthorized = 401,
-    Forbidden = 403,
-    NotFound = 404,
-    InternalServerError = 500,
-    ServiceUnavailable = 503,
 }
 
 /** `error` is kept alongside the {success,message} envelope for clients that read the old 404 shape. */

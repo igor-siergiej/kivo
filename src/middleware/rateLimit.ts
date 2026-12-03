@@ -18,13 +18,13 @@ const limiter = new FixedWindowLimiter(WINDOW_MS);
  * header, or undefined. The signature is checked so a client cannot mint itself fresh
  * per-user buckets by sending arbitrary bearer strings.
  */
-export function getVerifiedUserId(request: Request, jwtSecret: string): string | undefined {
+export async function getVerifiedUserId(request: Request, jwtSecret: string): Promise<string | undefined> {
     const authHeader = request.headers.get('authorization');
 
     if (!authHeader?.startsWith('Bearer ')) return undefined;
 
     try {
-        const payload = verifyToken(authHeader.slice('Bearer '.length), jwtSecret);
+        const payload = await verifyToken(authHeader.slice('Bearer '.length), jwtSecret);
 
         return payload.tokenType === 'access' && payload.id ? payload.id : undefined;
     } catch {

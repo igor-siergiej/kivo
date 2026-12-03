@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { APIError, HttpErrorCode } from '../types/index.js';
 
 export const MAX_USERNAME_LENGTH = 64;
-export const MAX_PASSWORD_LENGTH = 1024;
+const MAX_PASSWORD_LENGTH = 1024;
 export const MAX_USERNAMES_PER_REQUEST = 100;
 
 const jsonObject = z.looseObject({});
@@ -28,17 +28,17 @@ export const readJsonBody = async <S extends z.ZodType>(c: Context, schema: S): 
 };
 
 /** A non-empty string within `maxLength`; anything else decodes to undefined. */
-export const boundedString = (maxLength: number) => z.string().min(1).max(maxLength).optional().catch(undefined);
+const boundedString = (maxLength: number) => z.string().min(1).max(maxLength).optional().catch(undefined);
 
 export const credentialsSchema = z.object({
     username: boundedString(MAX_USERNAME_LENGTH),
     password: boundedString(MAX_PASSWORD_LENGTH),
 });
 
-export const MIN_PASSWORD_LENGTH = 8;
+const MIN_PASSWORD_LENGTH = 8;
 
 // bcrypt-era limit kept: longer inputs add no strength to legacy hashes and cost more to hash
-export const MAX_PASSWORD_BYTES = 72;
+const MAX_PASSWORD_BYTES = 72;
 
 /** At least 8 characters and 72 bytes max, containing a letter and a digit; any other characters allowed. */
 export const isAcceptablePassword = (password: string) =>

@@ -1,5 +1,5 @@
 import type { Context } from 'hono';
-import { JsonWebTokenError, TokenExpiredError } from 'jsonwebtoken';
+import { errors } from 'jose';
 
 import { dependencyContainer } from '../../dependencies.js';
 import {
@@ -30,7 +30,7 @@ export const refresh = async (c: Context) => {
     }
 
     try {
-        const payload = verifyToken(refreshToken, jwtSecret);
+        const payload = await verifyToken(refreshToken, jwtSecret);
 
         // Tokens issued before tokenType existed carry no claim; sessions are keyed by refresh token hash anyway.
         if (payload.tokenType === 'access') {
@@ -89,7 +89,7 @@ export const refresh = async (c: Context) => {
             return c.json({ success: false, message: 'Authentication failed' }, 401);
         }
 
-        const { accessToken, refreshToken: newRefreshToken } = issueTokens({ username, id: user._id.toString() });
+        const { accessToken, refreshToken: newRefreshToken } = await issueTokens({ username, id: user._id.toString() });
 
         const claimed = await sessionsCollection.updateOne(
             { _id: session._id, rotatedAt: { $exists: false } },
@@ -109,13 +109,13 @@ export const refresh = async (c: Context) => {
 
         return c.json({ success: true, accessToken });
     } catch (error) {
-        if (error instanceof TokenExpiredError) {
+        if (error instanceof errors.JWTExpired) {
             logger.warn('Token refresh failed: refresh token expired');
 
             return c.json({ success: false, message: 'Refresh token expired' }, 403);
         }
 
-        if (error instanceof JsonWebTokenError) {
+        if (error instanceof errors.JOSEError) {
             logger.warn('Token refresh failed: invalid refresh token', {
                 error: error.message,
             });

@@ -13,13 +13,13 @@ const safeEqual = (a: string, b: string) => {
     return left.length === right.length && crypto.timingSafeEqual(left, right);
 };
 
-const hasValidAccessToken = (c: Context, secret: string) => {
+const hasValidAccessToken = async (c: Context, secret: string) => {
     const header = c.req.header('authorization');
 
     if (!header?.startsWith('Bearer ')) return false;
 
     try {
-        return verifyToken(header.slice('Bearer '.length), secret).tokenType === 'access';
+        return (await verifyToken(header.slice('Bearer '.length), secret)).tokenType === 'access';
     } catch {
         return false;
     }
@@ -40,7 +40,7 @@ export const requireLookupAuth = (options: { allowServiceToken: boolean }) => as
     const serviceTokenValid =
         options.allowServiceToken && !!serviceToken && !!presented && safeEqual(presented, serviceToken);
 
-    if (serviceTokenValid || hasValidAccessToken(c, config.get('jwtSecret'))) return next();
+    if (serviceTokenValid || (await hasValidAccessToken(c, config.get('jwtSecret')))) return next();
 
     return c.json({ success: false, message: 'Authentication required' }, 401);
 };

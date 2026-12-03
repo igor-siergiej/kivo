@@ -55,7 +55,7 @@ export const register = async (c: Context) => {
             passwordHash,
         });
 
-        const { accessToken, refreshToken } = issueTokens({ username, id: result.insertedId.toString() });
+        const { accessToken, refreshToken } = await issueTokens({ username, id: result.insertedId.toString() });
 
         noStore(c);
         await createSession(username, refreshToken);
