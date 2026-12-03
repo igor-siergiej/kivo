@@ -10,7 +10,7 @@ COPY package.json bun.lock .npmrc ./
 RUN sed -i "s/\${NODE_AUTH_TOKEN}/${NODE_AUTH_TOKEN}/g" .npmrc
 
 RUN --mount=type=cache,target=/root/.bun/install/cache \
-    bun install --frozen-lockfile
+    bun install --frozen-lockfile --ignore-scripts
 
 COPY . .
 
