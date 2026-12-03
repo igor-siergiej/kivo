@@ -1,3 +1,10 @@
+## [1.14.2](https://github.com/igor-siergiej/kivo/compare/v1.14.1...v1.14.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **docker:** install with --ignore-scripts so prepare doesn't need git ([#79](https://github.com/igor-siergiej/kivo/issues/79)) ([b80855b](https://github.com/igor-siergiej/kivo/commit/b80855b4221d359a97c5237839a169dfa55174a6))
+
 ## [1.14.1](https://github.com/igor-siergiej/kivo/compare/v1.14.0...v1.14.1) (2026-10-24)
 
 
