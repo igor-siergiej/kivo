@@ -1,3 +1,12 @@
+## [1.14.3](https://github.com/igor-siergiej/kivo/compare/v1.14.2...v1.14.3) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** update dependency hono to ^4.13.23 ([#84](https://github.com/igor-siergiej/kivo/issues/84)) ([d11604d](https://github.com/igor-siergiej/kivo/commit/d11604d6052adc6c7b1cc801137b7edb28be8f06))
+* **deps:** update dependency jose to ^6.3.0 ([#86](https://github.com/igor-siergiej/kivo/issues/86)) ([c0a52f6](https://github.com/igor-siergiej/kivo/commit/c0a52f6ba174037a0f66c2efae422f90fb9f98c1))
+* **deps:** update dependency mongodb to ^7.10.0 ([#87](https://github.com/igor-siergiej/kivo/issues/87)) ([04fd5de](https://github.com/igor-siergiej/kivo/commit/04fd5de74ca9fe7b7e5313fe1bfbf7f077dcb44c))
+
 ## [1.14.2](https://github.com/igor-siergiej/kivo/compare/v1.14.1...v1.14.2) (2026-12-03)
 
 
