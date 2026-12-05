@@ -36,7 +36,7 @@
   "module": "src/index.ts",
   "private": true,
   "overrides": {
-    "lodash-es": "4.17.23",
+    "lodash-es": "4.18.1",
     "decode-uri-component": "0.5.1"
   }
 }
