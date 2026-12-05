@@ -21,7 +21,7 @@
     "mongodb": "^7.10.0",
     "prom-client": "^15.1.3",
     "zod": "^4.6.7",
-    "jose": "^6.2.19"
+    "jose": "^6.3.0"
   },
   "devDependencies": {
     "@imapps/oxc-config": "9.4.0",
