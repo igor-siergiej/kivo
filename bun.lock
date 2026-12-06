@@ -5,7 +5,7 @@
     "": {
       "name": "kivo",
       "dependencies": {
-        "@imapps/api-utils": "9.4.0",
+        "@imapps/api-utils": "9.4.1",
         "hono": "^4.13.23",
         "jose": "^6.3.0",
         "mongodb": "^7.10.0",
@@ -49,7 +49,7 @@
 
     "@conventional-changelog/template": ["@conventional-changelog/template@1.4.1", "", {}, "sha512-mHyyEL0eIEqJ6+aF24+AdZRo4bu4W5GdUiCiCx5X7kfDY51ye8GQJ264uOINObrRSKxtSRCOWPpl9hbOy4UzxQ=="],
 
-    "@imapps/api-utils": ["@imapps/api-utils@9.4.0", "", { "dependencies": { "hono": "^4.6.14", "minio": "^8.0.0" }, "peerDependencies": { "mongodb": "^7.0.0" } }, "sha512-y4RAqSbOxrogtM/5OHsmIz21hpLqtwQPUOemujBVK1p7Lt+5OJRrz4Zm/qt7InlUa3DM5t9H+yMYWyRuRh9k3A=="],
+    "@imapps/api-utils": ["@imapps/api-utils@9.4.1", "", { "dependencies": { "hono": "^4.13.23", "minio": "^8.0.7" }, "peerDependencies": { "mongodb": "^7.10.0" } }, "sha512-AOzvoaw1+Q9r+Ucs+dXpC66N5J1URcbnJTaFqc+JZeXtMt1RVHgnKc1eg1kwtTts2myCndco9g0aCf4+6GS2KA=="],
 
     "@imapps/oxc-config": ["@imapps/oxc-config@9.4.1", "", { "dependencies": { "@oxlint/plugins": "1.96.0", "oxfmt": "0.81.0", "oxlint": "1.96.0" } }, "sha512-8EU5DbpNYihLTu7k5M49xbHiq85DSR15jVRDu3IfXEORvUrp/k1t9Ql/0i5jrte4UlOLHlnHvhMDyneQpJGglg=="],
 
