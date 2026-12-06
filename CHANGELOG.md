@@ -1,3 +1,10 @@
+## [1.14.4](https://github.com/igor-siergiej/kivo/compare/v1.14.3...v1.14.4) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @imapps/api-utils to v9.4.1 ([#94](https://github.com/igor-siergiej/kivo/issues/94)) ([0ecb8c4](https://github.com/igor-siergiej/kivo/commit/0ecb8c4031d718816a0fb40a155cf9a22d7ca868))
+
 ## [1.14.3](https://github.com/igor-siergiej/kivo/compare/v1.14.2...v1.14.3) (2026-12-05)
 
 
